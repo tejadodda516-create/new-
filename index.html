@@ -32,17 +32,14 @@ header .logo{display:flex;align-items:center;min-height:44px;font:850 28px/1 Any
 nav{display:flex;gap:2px}nav a{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;font-size:16px;font-weight:550;text-decoration:none;transition:background .25s,color .25s}
 nav a:hover{background:#15151d14}nav a.on{background:var(--red);color:#fff}
 .inv nav,.inv2 .logo{color:#fff}.inv nav a:hover{background:#ffffff2b}.inv nav a.on{background:#fff;color:var(--red)}
-#load{display:none}
-.live #load{position:fixed;inset:0;z-index:60;display:grid;place-content:center;background:var(--hot);color:#fff;font:850 clamp(120px,26vw,380px)/.8 Anybody,Impact,sans-serif;font-stretch:58%;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,130% 0,112% 100%,0 100%);transition:clip-path .85s cubic-bezier(.7,0,.2,1)}
-.live #load.out{clip-path:polygon(0 0,0 0,-18% 100%,-18% 100%);pointer-events:none}
 .live main{position:relative;height:calc(var(--n)*100svh)}
-.live #stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.live #stage{position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden}
 .anchor{position:absolute;left:0;width:1px;height:1px}
 .live .back,.live .front{position:absolute;inset:0}
 .live .back{z-index:1;background:var(--bg);overflow:hidden}
 .live .front{z-index:5;visibility:hidden;padding:84px var(--pad) 40px;pointer-events:none}
 .live .front>*{pointer-events:auto}
-html:not(.live) #me{max-width:420px;margin:84px auto -40px}
+html:not(.live) #me{max-width:260px;margin:76px auto -60px}html:not(.live) #me img{height:auto}
 .live #me{display:block;position:absolute;z-index:3;left:0;bottom:-1px;height:100%;aspect-ratio:936/978;transform-origin:50% 100%;pointer-events:none;will-change:transform}
 .live #me img{width:100%;height:100%;animation:br 5s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes br{to{transform:scale(1.009)}}
 .edge{display:none}.live .edge{display:block;position:absolute;inset:0;z-index:2;background:var(--hot);clip-path:polygon(0 0,0 0,0 0)}
@@ -52,13 +49,15 @@ html:not(.live) #me{max-width:420px;margin:84px auto -40px}
 .ln>*{display:block}
 .live .up{opacity:0;translate:0 22px;transition:opacity .6s .25s,translate .7s var(--ease) .25s}.live .in .up{opacity:1;translate:0}
 @media(max-width:900px){.live .front{align-content:start!important}}
+@media(max-width:900px){.live .front{padding-bottom:16px}}
+@media(max-width:900px) and (max-height:700px){#s0 h1{font-size:17px}#s0 .front>p{font-size:15px;line-height:1.45}#s1 #tell{font-size:clamp(16px,4.35vw,24px);line-height:1.28}.facts b{font-size:32px!important}#s3 h2,#s5 h2{font-size:40px}#s3 #svc li{padding-block:5px}}
+@media(hover:none){.btn:hover{padding-inline:26px}}
 /* no-motion version: ordinary stacked page */
 html:not(.live) section{padding:90px var(--pad)}html:not(.live) .back{display:none}html:not(.live) .front{display:grid;gap:26px;max-width:1200px;margin:auto}
 </style>
 </head>
 <body>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('live')</script>
-<div id="load" aria-hidden="true"><span>0</span></div>
+<script>{const low=matchMedia('(max-height:480px)');low.addEventListener('change',()=>location.reload());if(!low.matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('live')}</script>
 <header><a class="logo" href="#home">Dodda&nbsp;Teja</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a class="xs" href="#skills">Skills</a><a class="xs" href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 
 <main><div id="stage">
@@ -73,7 +72,7 @@ html:not(.live) section{padding:90px var(--pad)}html:not(.live) .back{display:no
 .big b{display:block;font-weight:inherit;color:var(--red);transition:transform 1s var(--ease)}
 .live .big b{transform:translateY(130%) rotate(14deg)}.live .big.in b{transform:translateY(var(--y)) rotate(var(--r))}
 .big b:nth-child(1){--y:2%;--r:-4deg}.big b:nth-child(2){--y:-3%;--r:2deg;transition-delay:.07s}.big b:nth-child(3){--y:3%;--r:-2deg;transition-delay:.14s}.big b:nth-child(4){--y:-1%;--r:5deg;transition-delay:.21s;color:#cf1030}
-@media(max-width:900px){.live #s0 .front{align-content:start;padding-top:78px}#s0 h1 strong{font-size:min(15.4vw,8.4svh)}#s0 .front>p{margin:10px 0 14px;font-size:16px}#s0 .btn{min-height:46px;padding:0 17px;font-size:16px}.big{right:auto;left:50%;translate:-50%;top:auto;bottom:22svh;font-size:min(47vw,26svh)}}
+@media(max-width:900px){.live #s0 .front{align-content:start;padding-top:78px}#s0 h1 strong{font-size:min(15.4vw,8.4svh)}#s0 .front>p{margin:10px 0 14px;font-size:16px}#s0 .btn{min-height:46px;padding:0 17px;font-size:16px}.big{right:auto;left:50%;translate:-50%;top:auto;bottom:calc(var(--h0,40svh)*.5);font-size:min(47vw,calc(var(--h0,40svh)*.55))}}
 </style>
 <section id="s0">
   <div class="back"><div class="big" aria-hidden="true"><b>T</b><b>E</b><b>J</b><b>A</b></div></div>
@@ -128,7 +127,7 @@ html:not(.live) section{padding:90px var(--pad)}html:not(.live) .back{display:no
 #svc h3{font-size:clamp(26px,2.7vw,44px);transition:color .3s}#svc p{max-width:33em;color:var(--dim)}
 .live #svc h3{color:#15151d70}.live #svc div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}.live #svc p{overflow:hidden}
 .live #svc li.on h3{color:var(--red)}.live #svc li.on div{grid-template-rows:1fr}.live #svc li.on{border-color:var(--red)}#svc li.on::before{background:var(--red);box-shadow:0 0 0 6px #e3120b2e}
-@media(max-width:900px){.live #s3 .front{display:block;padding-top:70px}#svc{margin-top:14px}#svc li{padding:8px 0 8px 26px}#svc li::before{top:14px}#svc p{font-size:16px;line-height:1.4}.ghost{left:50%;translate:-50%;top:auto;bottom:14svh;font-size:min(38vw,22svh)}}
+@media(max-width:900px){.live #s3 .front{display:block;padding-top:70px}#svc{margin-top:14px}#svc li{padding:8px 0 8px 26px}#svc li::before{top:14px}#svc p{font-size:16px;line-height:1.4}.ghost{left:50%;translate:-50%;top:auto;bottom:calc(var(--h3,30svh)*.6);font-size:min(33vw,calc(var(--h3,30svh)*.5))}}
 </style>
 <section id="s3"><div class="back"><span class="ghost">BUILD</span><span class="ghost">SELL</span><span class="ghost">CREATE</span><span class="ghost">RANK</span></div>
   <div class="front"><h2><span class="ln"><span>What I</span></span><span class="ln"><span><em>work on.</em></span></span></h2>
@@ -174,6 +173,7 @@ html:not(.live) .belt{padding:14px;white-space:normal}
 #s6 :focus-visible{outline-color:#fff}
 @media(max-width:900px){.live #s6 .front{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:16px;align-content:end!important;background:linear-gradient(#e3120b00 56%,#db110d 66%)}#s6 h2{max-width:none;font-size:clamp(22px,5.8vw,38px)}.mail{margin-top:8px}.mail span{display:inline}#s6 li>*{width:100%;min-height:44px}.mail{font-size:clamp(25px,8.3vw,60px);white-space:nowrap}.talk{top:8svh;font-size:min(43vw,22svh)}}
 @media(max-width:700px){nav a{padding:0 10px;font-size:15px}nav .xs{display:none}header{padding:10px 12px}header .logo{font-size:22px}}
+@media(max-width:379px){header{padding-inline:10px;gap:4px}nav{gap:0}nav a{padding:0 9px;font-size:14px}header .logo{font-size:20px}.cnt{gap:10px}.cnt h2{font-size:27px}.cnt i{display:none}}
 </style>
 <section id="s6"><div class="back"><div class="talk" aria-hidden="true"><span><b>LET’S</b></span><span><b>TALK</b></span></div></div>
   <div class="front"><div><h2 class="up">Have a website or marketing project in mind?</h2><a class="mail up" href="mailto:tejadodda516@gmail.com"><span>tejadodda516</span><span>@gmail.com</span></a></div>
@@ -198,7 +198,7 @@ const sites=[
  ['GuardX360','guardx360.com','Security systems for gated communities','guardx'],
  ['DegreeCraft','degreecraft.com','Guidance for choosing an online degree','degreecraft'],
  ['Zyoraa','zyoraa.in','Shopify store','']].map(s=>[s[0].replace('&','&amp;'),...s.slice(1)]);
-$('#deck').innerHTML=sites.map(([n,u,d,f])=>`<article class="card"><div class="tx"><h3>${n}</h3><p>${d}</p>${f?`<a href="https://${u}/" target="_blank" rel="noopener">Visit ${u}</a>`:'<p>This store is currently offline.</p>'}</div><div class="tile">${f?`<img src="${f}.jpg" width="1200" height="758" alt="${n} website homepage">`:'<p class="disp" aria-hidden="true" style="color:#fff;margin:0;font-size:clamp(60px,8vw,130px)">Zyoraa</p>'}</div></article>`).join('');
+$('#deck').innerHTML=sites.map(([n,u,d,f])=>`<article class="card"><div class="tx"><h3>${n}</h3><p>${d}</p>${f?`<a href="https://${u}/" target="_blank" rel="noopener">Visit ${u}</a>`:'<p>This store is currently offline.</p>'}</div><div class="tile">${f?`<img src="${f}.webp" width="1000" height="632" decoding="async" alt="${n} website homepage">`:'<p class="disp" aria-hidden="true" style="color:#fff;margin:0;font-size:clamp(60px,8vw,130px)">Zyoraa</p>'}</div></article>`).join('');
 const skills=['WordPress','Elementor','Shopify','WooCommerce','On-page SEO','Technical SEO','Internal linking','Landing pages','Content writing','Graphic design'];
 $('#belt').innerHTML=(live?[0,1]:[0]).map(i=>skills.map(s=>`<span${i?' aria-hidden="true"':''}>${s}</span>`).join('')).join('');
 
@@ -218,15 +218,20 @@ const tell=$('#tell');(function wrap(n){[...n.childNodes].forEach(c=>{if(c.nodeT
 const words=$$('span',tell),cards=$$('.card'),svc=$$('#svc li'),ghosts=$$('.ghost');
 const pills=skills.map(s=>{const p=document.createElement('span');p.className='pill';p.setAttribute('aria-hidden','true');p.textContent=s;stage.append(p);return p});
 const ring=$('#ring>div'),shown=sites.filter(s=>s[3]);
-ring.innerHTML=shown.map(([n,u,,f],i)=>`<div style="position:absolute;inset:0;transform-style:preserve-3d" data-i="${i}"><a href="https://${u}/" target="_blank" rel="noopener" tabindex="-1"><img src="${f}.jpg" alt=""><b>${n}</b></a><i style="transform:rotateY(180deg)"></i></div>`).join('');
+ring.innerHTML=shown.map(([n,u,,f],i)=>`<div style="position:absolute;inset:0;transform-style:preserve-3d" data-i="${i}"><a href="https://${u}/" target="_blank" rel="noopener" tabindex="-1"><img src="${f}.webp" width="1000" height="632" loading="lazy" decoding="async" alt=""><b>${n}</b></a><i style="transform:rotateY(180deg)"></i></div>`).join('');
 const seats=$$('[data-i]',ring);
-let W,H,small,pose=null,mx=0,my=0,sx=0,sy=0,open=false,spin=0,vis=-1,vel=0,walk=0,was=.8;
-function size(){W=stage.clientWidth;H=stage.clientHeight;small=W<=900;const w=ring.offsetWidth,r=w/2/Math.tan(Math.PI/seats.length)*1.06;seats.forEach((s,i)=>s.style.transform=`rotateY(${i*360/seats.length}deg) translateZ(${r}px)`);ring._r=r}
+let W,H,U,small,fitH=null,pose=null,mx=0,my=0,sx=0,sy=0,open=false,spin=0,vis=-1,vel=0,walk=0,was=.8;
+/* room for the longest open service, whichever is open now */
+function svcRoom(){const now=svc.reduce((a,l)=>a+$('div',l).offsetHeight,0),most=Math.max(...svc.map(l=>$('p',l).scrollHeight));return Math.max(0,most-now)+10}
+function size(){W=stage.clientWidth;H=stage.clientHeight;small=W<=900;U=main.offsetHeight/(from[6]+len[6]);
+ /* phones: he takes exactly the space the text leaves free in each scene */
+ if(small){const top=stage.getBoundingClientRect().top,low=(k,extra)=>{const l=front[k].lastElementChild;return l.offsetTop+l.offsetHeight+extra};
+  const free=(k,e)=>clamp((H-low(k,e))/H,.16,.58);fitH={0:free(0,14),1:free(1,10),3:free(3,svcRoom()),5:free(5,4)};[0,3].forEach(k=>stage.style.setProperty('--h'+k,Math.min(fitH[k]*H,W*1.17)+'px'))}else fitH=null;const w=ring.offsetWidth,r=w/2/Math.tan(Math.PI/seats.length)*1.06;seats.forEach((s,i)=>s.style.transform=`rotateY(${i*360/seats.length}deg) translateZ(${r}px)`);ring._r=r}
 addEventListener('resize',size);addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
 function count(){$$('.facts b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const p=clamp((t-t0)/900);b.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)})(t0)})}
 function frame(t){
  requestAnimationFrame(frame);
- const y=clamp(scrollY/H,0,from[6]+len[6]);let i=6;while(i&&y<from[i])i--;
+ const y=clamp(scrollY/U,0,from[6]+len[6]);let i=6;while(i&&y<from[i])i--;
  const p=clamp((y-from[i])/len[i]),w=i<6?clamp((y-(from[i+1]-T))/T):0,near=w>.5?i+1:i;
  /* backgrounds and the diagonal wipe */
  back.forEach((b,k)=>{const on=k===i||(k===i+1&&w>0);b.style.visibility=on?'visible':'hidden';if(k===i)b.style.clipPath='none'});
@@ -237,7 +242,7 @@ function frame(t){
  if(near!==vis){vis=near;nav.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+names[near]));root.classList.toggle('inv',near===6)}
  root.classList.toggle('inv2',i===6||(i===5&&w>.86));
  /* him */
- const P=small?tallP:wideP,a=P[i],b=P[Math.min(6,i+1)],k=ez(w),to=[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2]||0,b[2]||0,k)];
+ const at=k=>{const q=(small?tallP:wideP)[k];return fitH&&fitH[k]?[q[0],fitH[k],q[2]]:q},a=at(i),b=at(Math.min(6,i+1)),k=ez(w),to=[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2]||0,b[2]||0,k)];
  pose=pose||[to[0]+.12,to[1],0];pose[2]+=(to[2]-pose[2])*.13;pose[0]+=(to[0]-pose[0])*.13;pose[1]+=(to[1]-pose[1])*.13;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
  /* stepping: he leans into the move and his shoulders dip with each step, only while travelling */
  const go=(to[0]-pose[0]);vel+=(go-vel)*.16;walk+=Math.abs(pose[0]-was)*30;was=pose[0];
@@ -254,10 +259,9 @@ function frame(t){
   const x=cx-hh*.05+Math.cos(g)*rx,yy=H-hh*((small?.37:.46)+lane)+z*hh*.17,s=mix(.7,1.12,(z+1)/2)*(.4+.6*po);e.style.zIndex=z<0?2:4;e.style.opacity=po*mix(.45,1,(z+1)/2);e.style.transform=`translate(${clamp(x,W*(small?.17:.08),W*(small?.83:.94))}px,${yy}px) translate(-50%,-50%) scale(${s})`});
  if(i===5||(i===4&&w>.3)){spin=t/90+y*95;ring.style.transform=`translateZ(${-ring._r}px) rotateX(-9deg) rotateY(${-spin}deg)`}
 }
-/* loader: counts the real loading of the portrait, fonts and site images */
-const box=$('#load'),lab=$('span',box),jobs=[document.fonts.load('850 80px Anybody'),document.fonts.load('500 17px Instrument'),...['#me img','.tile img'].map(s=>{const m=$(s);return m.complete?0:new Promise(r=>{m.onload=m.onerror=r})})];
-let got=0,shownN=0,t0=performance.now();jobs.forEach(j=>Promise.resolve(j).catch(()=>0).then(()=>got++));
-(function tick(t){const real=t-t0>6000?1:got/jobs.length,cap=Math.min(real,(t-t0)/1100);shownN+=(cap*100-shownN)*.2;if(cap>=1&&shownN>99)shownN=100;lab.textContent=Math.round(shownN);if(shownN<100)return requestAnimationFrame(tick);setTimeout(()=>{box.classList.add('out');open=true},180)})(t0);
+/* the opening starts as soon as the lettering is ready */
+Promise.race([document.fonts.load('780 80px Anybody'),new Promise(r=>setTimeout(r,1200))]).catch(()=>0).then(()=>{size();open=true});
+document.fonts.ready.then(()=>size());
 size();requestAnimationFrame(frame);
 if(location.hash&&names.includes(location.hash.slice(1)))$(location.hash).scrollIntoView();
 }
